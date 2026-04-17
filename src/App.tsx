@@ -6,6 +6,7 @@ import { Home } from './pages/Home';
 import { Experience } from './pages/Experience';
 import { Skills } from './pages/Skills';
 import { Contact } from './pages/Contact';
+import { ResumeProvider } from './context/ResumeContext';
 
 // ScrollToTop component to reset scroll position on route change
 function ScrollToTop() {
@@ -30,21 +31,23 @@ function App() {
   const toggleDarkMode = () => setDarkMode(!darkMode);
 
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="min-h-screen font-sans selection:bg-indigo-500/30 flex flex-col">
-        <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-        <main className="flex-grow pt-24 overflow-x-hidden">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/experience" element={<Experience />} />
-            <Route path="/skills" element={<Skills />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </Router>
+    <ResumeProvider>
+      <Router>
+        <ScrollToTop />
+        <div className="min-h-screen font-sans selection:bg-indigo-500/30 flex flex-col">
+          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+          <main className="flex-grow pt-24 overflow-x-hidden">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/experience" element={<Experience />} />
+              <Route path="/skills" element={<Skills />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </ResumeProvider>
   );
 }
 
